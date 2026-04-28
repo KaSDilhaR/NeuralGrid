@@ -1,0 +1,125 @@
+NeuralGrid — Real-World AI Data Marketplace
+Crypto's Got Talent Season 2 · Powered by IoTeX + 0G
+Tagline: "The Airbnb for verifiable machine data"
+
+A decentralized marketplace where physical devices contribute ZK-verified real-world data for AI training — and get paid for it.
+
+User Review Required
+IMPORTANT
+
+This plan assumes we're building a frontend demo app with simulated blockchain interactions for the hackathon pitch. Real smart contract deployment can be layered on later if needed.
+
+WARNING
+
+Since the CGT 1st Wave Judging Period has ~20 days remaining, we should ship fast and focus on a stunning demo that tells the story clearly.
+
+Product Vision
+Physical Devices → IoTeX ioID (identity) → Quicksilver (ZK proof) → 0G Storage → Data Marketplace → AI Consumers → Token Rewards → Back to Device Owners
+Three User Types
+Role	Who they are	What they do
+Data Provider	Device owner (sensor, weather station, camera)	Register device, stream data, earn NEURAL tokens
+Data Consumer	AI developer, researcher, company	Browse feeds, subscribe, download verified datasets
+Validator Node	Network participant	Verify data authenticity via Quicksilver ZK proofs
+Tech Stack
+Layer	Choice	Why
+Frontend	Vite + React	Fast, modern, ideal for rich dashboards
+Styling	Vanilla CSS	Full control, glassmorphism, dark mode
+Charts	Chart.js	Data visualizations for the marketplace
+Web3	ethers.js	IoTeX EVM-compatible chain
+Fonts	Inter + Space Grotesk (Google Fonts)	Premium tech feel
+Icons	Lucide React	Clean, consistent
+Animations	CSS keyframes + Intersection Observer	Smooth, no heavy deps
+Proposed Changes
+App Structure
+neuralgrid/
+├── index.html
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── index.css          ← Global design system
+│   ├── pages/
+│   │   ├── Landing.jsx    ← Marketing / hero page
+│   │   ├── Marketplace.jsx ← Browse data feeds
+│   │   ├── Provider.jsx   ← Register device, view earnings
+│   │   └── Consumer.jsx   ← Manage subscriptions
+│   └── components/
+│       ├── Navbar.jsx
+│       ├── HeroSection.jsx
+│       ├── FeedCard.jsx
+│       ├── DeviceCard.jsx
+│       ├── StatsBar.jsx
+│       └── Footer.jsx
+Pages
+[NEW] Landing Page (Landing.jsx)
+Hero: Bold headline + animated data flow diagram
+How It Works: 3-step visual (Register → Verify → Earn)
+Stats Bar: Live-looking counters (devices, data points, total payouts)
+Featured Feeds: Preview of top data categories
+Tech Stack logos: IoTeX + 0G with explanations
+CTA: "Register Your Device" / "Browse Marketplace"
+[NEW] Marketplace Page (Marketplace.jsx)
+Browse/filter data feeds by category (Weather, Traffic, Industrial, Environmental, Health)
+Each feed card shows: device type, location, data frequency, ZK-verified badge, price/subscription, sample data preview
+Live chart preview of data stream
+Subscribe button (Web3 wallet connect)
+[NEW] Provider Dashboard (Provider.jsx)
+Register a new device (connects to IoTeX ioID concept)
+View your registered devices + their status (active/inactive/pending verification)
+Earnings dashboard: NEURAL tokens earned, subscribers, data points served
+Quicksilver ZK proof status per device
+[NEW] Consumer Dashboard (Consumer.jsx)
+Active subscriptions with usage stats
+Download history (stored on 0G)
+AI model performance linked to data feeds
+Spend analytics
+Design System (index.css)
+Color Palette:
+
+--bg-primary:    #050811   (deep space black)
+--bg-secondary:  #0d1117   (dark panel)
+--bg-card:       #111827   (card background)
+--accent-blue:   #3b82f6   (IoTeX blue)
+--accent-purple: #8b5cf6   (0G purple)
+--accent-cyan:   #06b6d4   (data stream cyan)
+--accent-green:  #10b981   (verified/active green)
+--text-primary:  #f9fafb
+--text-muted:    #6b7280
+--border:        rgba(255,255,255,0.08)
+Key UI Patterns:
+
+Glassmorphism cards with backdrop-filter: blur
+Gradient text headings (blue → purple)
+Animated data flow lines (CSS @keyframes)
+Glowing badges for "ZK Verified" status
+Live-updating number counters on scroll
+Open Questions
+IMPORTANT
+
+Do you want real Web3 wallet connection (MetaMask → IoTeX testnet)?
+
+Yes → we add actual ethers.js wallet connect + IoTeX testnet RPC
+No → simulated UI only (faster to build, still looks impressive for demo)
+NOTE
+
+Do you have a team name / logo preference for NeuralGrid? We can generate a logo using the image tool.
+
+NOTE
+
+Any specific data categories you want to feature? Suggestions: Weather/Climate, Air Quality, Traffic/Mobility, Industrial IoT, Agricultural sensors, Energy grids
+
+Verification Plan
+Build Verification
+Run npm run dev and verify all 4 pages load correctly
+Check responsive layout on mobile viewport
+Verify all animations and transitions work smoothly
+Demo Story (for CGT pitch)
+Open Landing page → explain the problem + solution
+Navigate to Marketplace → browse verified data feeds
+Open Provider dashboard → show how a device registers + earns
+Open Consumer dashboard → show how an AI developer subscribes
+Visual Polish Checklist
+ Animations feel smooth and premium
+ No placeholder content — all data looks realistic
+ IoTeX + 0G branding is clearly visible
+ ZK Verified badges are prominent
+ Mobile responsive

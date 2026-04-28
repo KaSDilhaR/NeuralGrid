@@ -1,0 +1,105 @@
+NeuralGrid — Hackathon Submission Draft
+Crypto's Got Talent Season 2 · Akindo
+TIP
+
+Below is your ready-to-paste submission, structured in the same format as the Share2Earn example. Each section maps directly to what the Akindo product form expects. Customize any section marked with ✏️ before submitting.
+
+📋 Product Name
+NeuralGrid
+
+📋 Tagline
+The Airbnb for verified machine data — IoT owners earn USDC, AI developers get ZK-verified training data.
+
+📋 Updates in this Wave
+## What it does
+NeuralGrid is a decentralized marketplace for Real-World AI (RWAI) training data. It connects IoT device owners (Providers) with AI developers (Consumers) through a trustless, verifiable data pipeline.
+
+Providers register physical sensors (weather stations, air quality monitors, traffic cameras, industrial IoT) and earn USDC per subscriber — automatically, 24/7.
+Consumers browse a marketplace of live data feeds, each cryptographically verified to have originated from a real physical device — never fabricated, never manipulated.
+Every data point carries a zero-knowledge proof of authenticity, so AI models are trained on data you can actually trust.
+Think of it as the data supply chain for the AI economy — except every link in the chain is verified on-chain.
+
+## The problem it solves
+The AI industry has a data trust crisis. Models are only as good as their training data, but today:
+
+Data provenance is opaque. When an AI company buys a dataset, there's no way to verify it came from real sensors vs. synthetic generation or copy-paste fabrication. This leads to poisoned models and unreliable outputs.
+
+IoT device owners capture zero value. Billions of devices generate petabytes of valuable real-world data daily — weather, traffic, air quality, energy grids — but device owners have no infrastructure to monetize it. The value accrues entirely to centralized platforms.
+
+No trustless data marketplace exists. Current data marketplaces rely on reputation and legal contracts. There's no cryptographic guarantee that data is authentic, timely, and unaltered.
+
+NeuralGrid solves all three by creating a verifiable data pipeline: physical device → on-chain identity → ZK proof → decentralized storage → AI consumer. Every step is trustless and auditable.
+
+## How it works
+Provider registers device — User connects their IoT sensor via our web app. The device receives a permanent on-chain identity through IoTeX ioID protocol, proving it's a real physical device.
+
+Device streams data — The sensor sends data at a configured frequency (5s – 5min). Each data batch is automatically signed by the device's ioID.
+
+ZK proof generation — IoTeX Quicksilver generates a zero-knowledge proof for each batch, cryptographically attesting: "this data came from device X, at time T, with measurements Y — and I can prove it without revealing the raw proof circuit."
+
+Decentralized storage — Verified data batches are uploaded to 0G Storage with a Merkle root commitment. This ensures data availability, immutability, and efficient retrieval for AI workloads.
+
+On-chain settlement — The Merkle root is submitted to the 0G chain, creating an auditable record. Consumer subscription payments (USDC) are held in escrow and released to providers based on data uptime and quality.
+
+Consumer access — AI developers browse the marketplace, subscribe to feeds, and access data via REST API. Every response includes the ZK proof hash so consumers can independently verify authenticity using Quicksilver.
+
+## Technologies I used
+0G Storage — Decentralized, AI-optimized data storage for high-throughput IoT data streams. Handles the volume of real-time sensor data (millions of data points/day) with DA guarantees.
+
+0G Chain — On-chain settlement layer for Merkle root commitments and subscription payment escrow. Provides the auditable record of all data provenance.
+
+IoTeX ioID — Decentralized device identity protocol. Every IoT sensor registered on NeuralGrid receives an ioID — an on-chain identity that proves a device is real, unique, and not spoofed.
+
+IoTeX Quicksilver — Zero-knowledge proof engine for data verification. Generates lightweight ZK proofs attesting to data authenticity without revealing sensitive proof circuits. This is the core of NeuralGrid's trust model.
+
+## Milestone
+IMPORTANT
+
+✏️ Customize these milestones based on your actual development timeline and goals. Below are strong suggestions that align with CGT's milestone-based grant structure.
+
+Milestone	Deliverable	Timeline
+M1: Core Protocol	Smart contracts for device registration (ioID integration), data feed creation, and USDC subscription escrow deployed on IoTeX testnet.	4 weeks
+M2: Data Pipeline	End-to-end data pipeline: IoT device → Quicksilver ZK proof → 0G Storage upload → Merkle root on 0G chain. Verified with 3 real sensor types.	6 weeks
+M3: Marketplace Launch	Production marketplace with 10+ live data feeds, consumer API, and provider earnings dashboard. Deployed on IoTeX mainnet.	8 weeks
+M4: Scale & Ecosystem	50+ registered devices across 5+ countries, SDK for device manufacturers, partnership with 2+ AI companies consuming feeds.	12 weeks
+💡 Submission Tips
+NOTE
+
+Judging criteria reminder — CGT Season 2 scores equally across 5 areas:
+
+Criteria (20% each)	How NeuralGrid scores
+Innovation & Originality	First ZK-verified IoT data marketplace combining ioID + Quicksilver + 0G
+Technical Feasibility	Working frontend demo with live simulations; clear architecture using existing IoTeX/0G primitives
+Real-World Utility	Solves real AI data provenance problem; applicable to weather, traffic, energy, agriculture
+Team Strength	✏️ Add your team details here
+Presentation & Storytelling	"Airbnb for verified machine data" — clear, memorable framing
+Additional items to prepare:
+ Demo video (2-3 min) — Screen recording of the live app showing: Landing → Marketplace → Subscribe flow → Provider earnings → Live Data page
+ Pitch deck (optional) — 8-10 slides covering Problem → Solution → How it works → Tech stack → Market size → Team → Milestones
+ GitHub repo — ✏️ Add your repo link
+ Live demo URL — ✏️ Deploy to Vercel/Netlify and add the URL
+ Team info — ✏️ Add team member names, roles, and backgrounds
+📝 Quick Copy-Paste Version
+Below is the exact text ready to paste into the Akindo submission form:
+
+## What it does
+NeuralGrid is a decentralized marketplace for Real-World AI (RWAI) training data. IoT device owners register their sensors, earn USDC per subscriber, and every data point is cryptographically verified via zero-knowledge proofs. AI developers browse, subscribe, and access feeds through a REST API — with provable data authenticity guaranteed on every response.
+Providers earn passively. Consumers get verified data. No intermediaries, no trust assumptions.
+## The problem it solves
+The AI industry runs on data, but today's data supply chain is broken:
+1. Data provenance is opaque — there's no way to verify if training data came from a real device or was fabricated.
+2. IoT device owners capture zero value from the petabytes of real-world data their sensors generate daily.
+3. No trustless data marketplace exists — current solutions rely on reputation and legal contracts, not cryptographic proof.
+NeuralGrid creates a verifiable data pipeline: physical device → on-chain identity (ioID) → ZK proof (Quicksilver) → decentralized storage (0G) → AI consumer. Every step is trustless and auditable.
+## How it works
+1. Provider registers their IoT device on NeuralGrid. The device receives a permanent on-chain identity via IoTeX ioID.
+2. Device streams sensor data at a configured frequency. Each batch is signed by the device's ioID.
+3. IoTeX Quicksilver generates a zero-knowledge proof for each data batch, attesting to its authenticity and origin.
+4. Verified data is uploaded to 0G Storage with a Merkle root commitment for data availability and immutability.
+5. The Merkle root is submitted to 0G chain, creating an auditable on-chain record. USDC subscription payments are escrowed and released based on data uptime.
+6. AI developers subscribe via the marketplace, access data through REST API, and can independently verify every data point's ZK proof.
+## Technologies I used
+- 0G Storage — Decentralized storage for high-throughput IoT data streams with DA guarantees
+- 0G Chain — On-chain settlement for Merkle root commitments and payment escrow
+- IoTeX ioID — Decentralized device identity proving each sensor is real, unique, and not spoofed
+- IoTeX Quicksilver — ZK proof engine for data authenticity verification
